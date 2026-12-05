@@ -1,0 +1,5 @@
+node_modules/
+backend/crisismatch.db
+__pycache__/
+*.pyc
+venv/
