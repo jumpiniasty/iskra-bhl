@@ -1,5 +1,4 @@
-// Prosty klient API. Token logowania trzymamy w localStorage.
-const KEY = "crisismatch_token";
+const KEY = "iskra_token";
 
 export function getToken() {
   try {
@@ -13,9 +12,7 @@ export function setToken(token) {
   try {
     if (token) localStorage.setItem(KEY, token);
     else localStorage.removeItem(KEY);
-  } catch {
-    /* tryb prywatny – trudno */
-  }
+  } catch {}
 }
 
 export async function api(path, { method = "GET", body } = {}) {

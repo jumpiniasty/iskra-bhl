@@ -200,7 +200,7 @@ export function Stat({ value, label, color = "text" }) {
 export function Logo({ dark }) {
   return (
     <div className={`logo ${dark ? "dark" : ""}`}>
-      <span className="mark">CM</span> CrisisMatch
+      <span className="mark">CM</span> Iskra
     </div>
   );
 }

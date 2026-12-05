@@ -1,5 +1,4 @@
-"""CrisisMatch – backend (Python, tylko biblioteka standardowa + SQLite).
-
+"""
 Uruchomienie:  python server.py            (port 8000)
                python server.py --reset    (świeża baza z danymi demo)
 """
@@ -696,7 +695,7 @@ ROUTES = [
 # ---------------------------------------------------------------- serwer HTTP
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "CrisisMatch/1.0"
+    server_version = "iskra/1.0"
 
     def log_message(self, fmt, *args):
         sys.stderr.write("%s %s\n" % (self.command, self.path))
@@ -767,7 +766,7 @@ class Handler(BaseHTTPRequestHandler):
     def _static(self, path):
         root = os.path.abspath(DIST)
         if not os.path.isdir(root):
-            return self._send(200, b"<h1>CrisisMatch API</h1><p>Frontend nie jest zbudowany. Uruchom <code>npm run build</code> w folderze frontend "
+            return self._send(200, b"<h1>Iskra API</h1><p>Frontend nie jest zbudowany. Uruchom <code>npm run build</code> w folderze frontend "
                                    b"albo <code>npm run dev</code> i otworz http://localhost:5173</p>", "text/html; charset=utf-8")
         file = os.path.abspath(os.path.join(root, path.lstrip("/")))
         if not file.startswith(root) or not os.path.isfile(file):
@@ -782,7 +781,7 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     db.init_db(reset="--reset" in sys.argv)
     server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
-    print(f"CrisisMatch działa: http://localhost:{PORT}   (Ctrl+C – stop)")
+    print(f"Running: http://localhost:{PORT}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -5,7 +5,6 @@ import { GminaApp } from "./screens/Gmina.jsx";
 import { FirmaApp } from "./screens/Firma.jsx";
 import { CarrierApp, PointApp, PublicNeeds } from "./screens/Inne.jsx";
 
-// Prosty router na hashu: #/g/potrzeby/2 → ["g","potrzeby","2"]
 function useRoute() {
   const read = () => window.location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   const [route, setRoute] = useState(read);

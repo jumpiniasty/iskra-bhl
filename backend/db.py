@@ -1,4 +1,3 @@
-"""Schemat bazy SQLite i dane demo dla CrisisMatch."""
 import hashlib
 import os
 import sqlite3
